@@ -52,6 +52,10 @@ def test_night_0_p03():
             "ts": "2026-12-10T22:30:00+06:00",
             "type": "SESSION_START",
             "config": {
+                "night_start": "2026-12-10T22:00:00+06:00",
+                "night_end": "2026-12-11T06:00:00+06:00",
+                "hold_capacity_per_hour": 10,
+                "gap_timeout_ms": 1500,
                 "accounts": [{"account_id": "A-113", "customer_id": "C-113", "balance": 80000}],
                 "rules": rules_r1,
             },
@@ -93,6 +97,7 @@ def test_night_0_p03():
     ]
 
     for event in events:
+        event.setdefault("received_at", event["ts"])
         response = client.post("/decide", json=event)
         assert response.status_code == 200, response.text
 

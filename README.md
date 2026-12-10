@@ -23,9 +23,9 @@ pytest -q
 
 ## Current implementation status
 
-This is an **engineering scaffold, not a submission-ready solution**. Implemented: HTTP routes, basic envelope validation, session/account isolation, exact duplicate response replay, ACK for non-money events, basic incoming credits, baseline money-out pipeline checks for frozen accounts and insufficient funds, and starter tests.
+This is an **engineering scaffold, not a submission-ready solution**. Implemented: HTTP routes, basic envelope validation, session/account isolation, duplicate response replay, non-money ACKs, money-in credits, money-out pipeline checks, hold reservation/verdict handling, freeze actions, basic out-of-order buffering, and deterministic built-in fact/history-feature calculations.
 
-Critical unfinished requirements: full English rule-language compiler, all official features/facts, out-of-order buffering and gap timeout semantics, complete hold capacity and analyst verdict lifecycle, full validation/error edge cases, and concurrency-safe persistent state. The current compiler intentionally returns `422 COMPILATION_FAILED` for non-empty rule lists instead of inventing interpretations. Do not deploy this version as a final contest solution.
+Important remaining work: the English rule-language compiler currently supports only the two P-03 rule patterns and must be generalized to the full published wording conventions; validation/error edge cases and concurrency-safe persistent state also need further hardening. The feature calculator now covers the published feature keyword table, but it still requires broader fixture-by-fixture verification. Do not treat this build as a final contest solution.
 
 ## Official challenge contract notes
 
